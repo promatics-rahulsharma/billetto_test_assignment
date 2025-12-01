@@ -1,0 +1,45 @@
+# <h1>Billetto Assignment</h1>
+
+# <div id="auth-container"></div>
+
+# <% if @user %>
+#   <p>You are logged in as: <%= @user.first_name %> (<%= @user.id %>)</p>
+#   <p><a href="/protected" data-turbo="false">Check protected route</a></p>
+# <% else %>
+#   <p>You are NOT logged in.</p>
+# <% end %>
+
+<h1>Billetto Assignment</h1>
+
+<% if @user %>
+  <p>You are logged in as: <%= @user.first_name %> (<%= @user.id %>)</p>
+
+  <%= link_to "Go to Protected Route", protected_path, class: "btn" %>
+
+  <p>
+    <a href="https://charming-aphid-33.accounts.dev/user" class="btn">Account Settings</a>
+  </p>
+
+<% else %>
+  <p>You are NOT logged in.</p>
+
+  <p>
+    <!-- Hosted Clerk login page -->
+    <a
+      href="https://charming-aphid-33.accounts.dev/sign-in?redirect_url=<%= CGI.escape(root_url) %>"
+      class="btn"
+    >
+      Log In
+    </a>
+  </p>
+
+  <p>
+    <a
+      href="https://charming-aphid-33.accounts.dev/sign-up?redirect_url=<%= CGI.escape(root_url) %>"
+      class="btn"
+    >
+      Sign Up
+    </a>
+  </p>
+
+<% end %>

@@ -1,0 +1,43 @@
+
+<div class="events-grid">
+  <% @events.each do |e| %>
+    <div class="event-card" data-event-id="<%= e.external_id %>">
+      <h2><%= e.title %></h2>
+
+      <% if e.image_link.present? %>
+        <%= image_tag e.image_link, class: "event-image" %>
+      <% end %>
+
+      <p class="event-date">
+        <strong>When:</strong>
+        <%= e.startdate&.strftime("%b %d, %Y %H:%M") %>
+      </p>
+
+      <p class="event-description">
+        <%= truncate(strip_tags(e.description), length: 180) %>
+      </p>
+
+      <!-- VOTE UI -->
+      <div class="vote-box">
+        <% if clerk_user_signed_in? %>
+        <button class="vote-btn upvote">👍</button>
+        <span class="vote-count likes">0</span>
+
+        <button class="vote-btn downvote">👎</button>
+        <span class="vote-count dislikes">0</span>
+         <% else %>
+      <button class="login-to-vote" onclick="Clerk.openSignIn()">
+      Login to vote
+    </button>
+  <% end %>
+      
+      </div>
+
+  
+    </div>
+  <% end %>
+</div>
+
+<div class="pagination">
+  <%= raw pagy_nav(@pagy) if @pagy.pages > 1 %>
+</div>

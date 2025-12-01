@@ -1,0 +1,26 @@
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="/" class="brand">Billetto Events</a>
+  </div>
+
+  <div class="nav-right">
+    <% if clerk_user_signed_in? %>
+      <div class="user-info">
+        <span class="user-welcome">
+          Welcome,
+          <%= current_clerk_user.first_name.presence ||
+                current_clerk_user.email_addresses.first.email_address %>
+        </span>
+
+        <button onclick="Clerk.signOut()" class="btn btn-logout">
+          Logout
+        </button>
+      </div>
+    <% else %>
+      <button onclick="Clerk.openSignIn()" class="btn btn-primary">Login</button>
+      <button onclick="Clerk.openSignUp()" class="btn btn-primary">Sign Up</button>
+    <% end %>
+  </div>
+</nav>
+
