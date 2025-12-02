@@ -7,6 +7,9 @@ module Voting
     end
 
     def upvote(cmd)
+       puts "========= PUBLISHING EVENT ========="
+       puts "CMD: #{cmd.inspect}"
+
       fact = Voting::EventUpvoted.strict(
         data: {
           event_id: cmd.event_id,
@@ -14,6 +17,11 @@ module Voting
           at: (Time.now.to_f * 1000).to_i
         }
       )
+
+      puts "FACT TO BE PUBLISHED:"
+      puts fact.data.inspect
+      puts "===================================="
+    
       event_store.publish(fact)
     end
 

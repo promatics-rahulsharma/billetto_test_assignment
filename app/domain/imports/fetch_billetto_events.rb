@@ -4,11 +4,6 @@ module Imports
       include Command::Executable
   
       
-      # # Parameters
-      # attribute :limit, Integer, default: 100
-      # attribute :after, String,  default: nil
-  
-      # validates :limit, presence: true
 
       attr_reader :limit, :after
 

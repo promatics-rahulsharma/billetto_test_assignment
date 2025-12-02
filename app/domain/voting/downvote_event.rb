@@ -1,10 +1,13 @@
 module Voting
   class DownvoteEvent
     include Command::Executable
-    attribute :event_id, String
-    attribute :user_id, String
+ 
+    attr_accessor :event_id, :user_id
 
-    validates :event_id, :user_id, presence: true
+      def initialize(user_id:, event_id:)
+        @event_id = event_id
+        @user_id = user_id
+      end
 
     def call
       Voting::Service.new.downvote(self)

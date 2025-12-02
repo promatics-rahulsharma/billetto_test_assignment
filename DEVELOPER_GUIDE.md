@@ -32,7 +32,7 @@ Responsibilities:
 - Fetch events from the Billetto API
 - Normalize and transform external data
 - Persist events into local PostgreSQL
-- Trigger domain events related to import if needed
+- Trigger domain events related to import
 
 ### 2. **Voting Domain**
 Handles all upvote / downvote operations on events.
@@ -85,9 +85,8 @@ Why a read model?
 
 1. User clicks Upvote/Downvote  
 2. Clerk authentication ensures the user is logged in  
-3. Voting::Service verifies existing vote  
-4. Publishes an event  
-5. Event handler updates:
+3. Voting::Service Publishes an event  
+4. Event handler updates:
    - `user_event_votes`
    - `event_votes_counters`
 
@@ -100,10 +99,6 @@ Clerk is used for login and session handling.
 - Clerk handles frontend authentication
 - Server verifies session tokens
 - Only authenticated users can vote
-
-Current limitation:
-> After logging in, the UI requires a page reload to update the state.  
-This is not fixed yet because focus shifted to other tasks such as structuring the domain, designing UI, and overall application approach.
 
 ---
 
@@ -137,7 +132,7 @@ The voting feature is designed to be replayable and inspectable.
 
 ---
 
-## 8. Key Notes for Developers
+## 7. Key Notes for Developers
 
 - **PostgreSQL JSONB** is used heavily for imported event payloads.
 - **DDD structure** keeps business logic isolated inside domains.
@@ -150,12 +145,18 @@ The voting feature is designed to be replayable and inspectable.
 
 ---
 
-## 9. Future Improvements (Optional)
 
-- Auto-refresh UI after login (fix Clerk UI state issue)
+## 8. Future Improvements (Optional)
+
 - Add caching for event listings
 - Add administrative Route to import or sync the events
 -
+
+## Scaling High-Concurrency Voting
+The current voting system uses PostgreSQL row-level locking to ensure data accuracy and prevent race conditions. This approach is reliable for normal traffic and can handle thousands of concurrent votes safely.
+
+For higher concurrency (e.g., very large traffic spikes or hundreds of thousands of votes), the system can be extended using a batching model similar to platforms like Facebook and Instagram. Instead of writing every vote directly to the database, votes are first stored in an in-memory cache such as Redis, and then aggregated and written to PostgreSQL in batches by background workers (e.g., Sidekiq). This significantly reduces database load and allows the application to scale to millions of votes with high performance and accuracy.
+
 
 ---
 

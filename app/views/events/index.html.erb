@@ -1,7 +1,7 @@
-
 <div class="events-grid">
   <% @events.each do |e| %>
     <div class="event-card" data-event-id="<%= e.external_id %>">
+
       <h2><%= e.title %></h2>
 
       <% if e.image_link.present? %>
@@ -14,26 +14,26 @@
       </p>
 
       <p class="event-description">
-        <%= truncate(strip_tags(e.description), length: 180) %>
+        <%= truncate(strip_tags(e.description), length: 160) %>
       </p>
 
       <!-- VOTE UI -->
-      <div class="vote-box">
-        <% if clerk_user_signed_in? %>
-        <button class="vote-btn upvote">👍</button>
-        <span class="vote-count likes">0</span>
 
-        <button class="vote-btn downvote">👎</button>
-        <span class="vote-count dislikes">0</span>
-         <% else %>
-      <button class="login-to-vote" onclick="Clerk.openSignIn()">
-      Login to vote
-    </button>
-  <% end %>
-      
-      </div>
+  <div class="vote-box">
+    <div class="vote-actions" data-event-id="<%= e.external_id %>">
+      <% user_vote = @user_votes[e.external_id] %>
 
-  
+      <button class="vote-btn upvote <%= 'active' if user_vote == 1 %>">👍
+      </button>
+      <span class="likes"><%= e.likes || 0 %></span>
+
+      <button class="vote-btn downvote <%= 'active' if user_vote == -1 %>">👎</button>
+      <span class="dislikes"><%= e.dislikes || 0 %></span>
+    </div>
+  </div>
+
+
+
     </div>
   <% end %>
 </div>

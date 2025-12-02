@@ -25,15 +25,7 @@ module BillettoApp
     config.autoload_paths << Rails.root.join("app/domain")
     config.eager_load_paths << Rails.root.join("app/domain")
     
-   
 
-    #  %w[
-    #     app/domain
-    #     app/read_models
-    #   ].each do |path|
-    #     config.autoload_paths << Rails.root.join(path)
-    #     config.eager_load_paths << Rails.root.join(path)
-    #   end
 
 
     config.command_bus = ApplicationCommandBus.new

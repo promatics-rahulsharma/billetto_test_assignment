@@ -174,5 +174,43 @@
     color: #333;
     font-size: 0.95rem;
   }
+
+
+  .vote-actions.disabled .vote-btn {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
   
+  .vote-btn.disabled-btn {
+    background: #eaeaea !important;
+  }
+  
+
+  .vote-btn {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  /* Hover */
+  .vote-btn:hover {
+    background: #e5e7eb;
+  }
+  
+  /* ACTIVE STATE */
+  .vote-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 3px 6px rgba(37, 99, 235, 0.3);
+  }
+  
+  .vote-btn.active:hover {
+    background: #1e4fc7;
+  }
   

@@ -1,10 +1,15 @@
 module Voting
     class UpvoteEvent
       include Command::Executable
-      attribute :event_id, String
-      attribute :user_id, String
-  
-      validates :event_id, :user_id, presence: true
+      
+      attr_accessor :event_id, :user_id
+
+      def initialize(user_id:, event_id:)
+        @event_id = event_id
+        @user_id = user_id
+      end
+
+      
   
       def call
         Voting::Service.new.upvote(self)

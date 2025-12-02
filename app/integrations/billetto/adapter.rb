@@ -3,7 +3,9 @@ require "faraday/retry"
 
 module Billetto
   class Adapter
-    BASE_URL = "https://billetto.dk/api/v3/public"
+
+    BASE_URL = ENV.fetch("BILLETTO_BASE_URL", "https://billetto.dk/api/v3/public")
+
 
     def initialize(api_keypair)
       @api_keypair = api_keypair

@@ -1,6 +1,6 @@
 module Imports
     class BillettoImportService
-      # event_store is Rails.configuration.event_store
+
       def initialize(adapter: Rails.configuration.billetto, event_store: Rails.configuration.event_store)
         @adapter = adapter
         @event_store = event_store
@@ -34,7 +34,7 @@ module Imports
   
       attr_reader :adapter, :event_store
   
-      # add or update event in read-model,external_id unique index
+    
       def upsert_event_from_raw(raw)
         attrs = map_raw_to_attrs(raw)
         #  puts "attrs #{attrs}"

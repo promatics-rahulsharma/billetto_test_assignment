@@ -1,53 +1,121 @@
-Billetto Rails Application
+# Billetto Rails Application
 
-This is a Rails 8 application that imports events from the Billetto public API and provides basic features like upvoting and downvoting on events.
+This is a Rails 8 application that imports events from the Billetto Public API and provides an upvote/downvote system using a domain-driven design (DDD) structure.
 
-Requirements
+## 🚀 Features
 
-Ruby 3.2.x
+- Import events from the Billetto Public API  
+- Upvote & downvote events  
+- Domain-driven design for voting logic  
+- Rails Event Store for publishing domain events  
+- Postgres database using JSONB  
+- Authentication using Clerk.dev  
+- Secure credentials with Rails Credentials + `.env` fallback  
 
-Rails 8.x
+## 📦 Requirements
 
-PostgreSQL
+- Ruby 3.2.x  
+- Rails 8.x  
+- PostgreSQL  
+- Bundler  
+- Clerk.dev keys (publishable + secret key)  
+- Billetto API Keypair  
 
-Setup
+## 🛠️ Setup Instructions
 
-Install gems:
+### Clone the Repository
+```bash
+git clone <repo-url>
+cd billetto_app
 
+### 1. Install dependencies
+```bash
 bundle install
+```
 
-
-Set up the database:
-
+### 2. Configure the database
+```bash
 rails db:create
 rails db:migrate
+```
 
+## 🔑 Credentials Setup (Clerk + Billetto API Keys)
 
-Start the server:
+The application reads sensitive credentials from **Rails Credentials** with fallback support for `.env` variables.
 
-bin/rails server
+### Add credentials via Rails:
+```bash
+EDITOR="nano" bin/rails credentials:edit
+```
 
+Insert:
+```yaml
+clerk:
+  publishable_key: your_clerk_publishable_key
+  secret_key: your_clerk_secret_key
 
-The application will run at:
+billetto:
+  api_keypair: your_billetto_api_keypair
+```
 
-http://localhost:3000
+### .env` setup  
+Create `.env` file:
 
-Import Events from Billetto
+# Required
+BILLETTO_BASE_URL=https://billetto.dk/api/v3/public
 
-To fetch and store events from Billetto:
+# Optional — used only if Rails credentials do not exist
+CLERK_PUBLISHABLE_KEY=xxx
+CLERK_SECRET_KEY=yyy
+BILLETTO_API_KEYPAIR=zzz
+```
 
+### How credentials are loaded in the app:
+```rb
+Clerk.configure do |config|
+  config.publishable_key = Rails.application.credentials.dig(:clerk, :publishable_key) || ENV["CLERK_PUBLISHABLE_KEY"]
+  config.secret_key      = Rails.application.credentials.dig(:clerk, :secret_key)      || ENV["CLERK_SECRET_KEY"]
+end
+
+Rails.configuration.to_prepare do
+  Rails.configuration.billetto = Billetto::Adapter.new(
+    Rails.application.credentials.dig(:billetto, :api_keypair) ||
+    ENV["BILLETTO_API_KEYPAIR"]
+  )
+end
+```
+
+## ▶️ Start the Application
+
+```bash
+rails s
+```
+
+Visit: http://localhost:3000
+
+## 📥 Import Events from Billetto
+
+```bash
 rails billetto:import
+```
 
+## 🗳️ Voting System Overview
 
-This will pull events from the Billetto public API and store them locally.
+- `Voting::EventUpvoted`
+- `Voting::EventDownvoted`
+- `Voting::Service` handles vote logic + publishes domain events
 
-Project Structure (Relevant Parts)
+## 🗂️ Project Structure
+
+```
 app/
  ├── domain/
  │    └── voting/
  │         ├── event_upvoted.rb
  │         ├── event_downvoted.rb
- │         └── service.rb
+ │         ├── service.rb
+ │         ├── upvote_event.rb
+ │         └── downvote_event.rb
  │
  ├── integrations/
  │    └── billetto/
@@ -57,35 +125,13 @@ app/
  ├── controllers/
  │    └── api/
  │         └── votes_controller.rb
+```
 
-Voting System Overview
+## 🧠 Domain Logic Notes
 
-The voting feature uses domain events.
+- Core logic stored in `app/domain/`
+- Event-driven architecture
+- Thin controllers, rich services
 
-Events
+```
 
-Voting::EventUpvoted
-
-Voting::EventDownvoted
-
-Service
-
-Voting::Service handles upvote and downvote actions.
-
-Import Task
-
-The Billetto import task loads event data into the system and may trigger domain events during processing.
-
-Running in Development
-
-Start Rails:
-
-bin/rails server
-
-Notes
-
-Domain logic is stored under app/domain.
-
-The import event can be run any time to refresh event data.
-
-Voting logic is handled through the domain service and events.# billetto_test_assignment
