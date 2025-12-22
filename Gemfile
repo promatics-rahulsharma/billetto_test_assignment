@@ -47,7 +47,7 @@ gem "clerk-sdk-ruby", require: "clerk"
 
 gem "faraday-retry"
 
-gem 'pagy', '~> 6.0'
+gem 'pagy', '~> 43.2'
 
 gem "sidekiq"
 
